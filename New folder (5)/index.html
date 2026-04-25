@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Al Hayah Hospital - مستشفى الحياة</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+body {
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+direction: rtl;
+background: #f0f7ff;
+}
+
+/* Navbar */
+nav {
+background: linear-gradient(135deg, #0a3d62, #0e4d7a);
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 15px 40px;
+position: sticky;
+top: 0;
+z-index: 1000;
+box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+}
+
+.logo {
+color: white;
+font-size: 24px;
+font-weight: bold;
+display: flex;
+align-items: center;
+gap: 10px;
+}
+
+.logo i {
+color: #f1c40f;
+}
+
+nav ul {
+display: flex;
+list-style: none;
+}
+
+nav ul li {
+margin: 0 15px;
+}
+
+nav ul li a {
+color: white;
+text-decoration: none;
+font-weight: bold;
+transition: 0.3s;
+font-size: 16px;
+}
+
+nav ul li a:hover {
+color: #f1c40f;
+}
+
+/* Hero Section */
+.hero {
+min-height: 85vh;
+background: linear-gradient(135deg, rgba(10,61,98,0.9), rgba(14,77,122,0.8)), url('https://images.unsplash.com/photo-1588776814546-ec7e1d3e0c5e?w=1600');
+background-size: cover;
+background-position: center;
+background-attachment: fixed;
+display: flex;
+justify-content: center;
+align-items: center;
+text-align: center;
+color: white;
+flex-direction: column;
+position: relative;
+}
+
+.hero h1 {
+font-size: 56px;
+margin-bottom: 15px;
+animation: fadeInUp 1s ease;
+}
+
+.hero p {
+font-size: 22px;
+margin-bottom: 20px;
+animation: fadeInUp 1s ease 0.2s both;
+}
+
+.hero button {
+margin-top: 20px;
+padding: 14px 35px;
+background: linear-gradient(135deg, #27ae60, #219a52);
+border: none;
+color: white;
+border-radius: 50px;
+cursor: pointer;
+font-size: 18px;
+font-weight: bold;
+transition: transform 0.3s, box-shadow 0.3s;
+animation: fadeInUp 1s ease 0.4s both;
+}
+
+.hero button:hover {
+transform: translateY(-3px);
+box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* Stats Section */
+.stats {
+display: flex;
+justify-content: center;
+gap: 40px;
+flex-wrap: wrap;
+padding: 50px 20px;
+background: white;
+}
+
+.stat-item {
+text-align: center;
+padding: 20px 30px;
+}
+
+.stat-item i {
+font-size: 45px;
+color: #0a3d62;
+margin-bottom: 10px;
+}
+
+.stat-item h3 {
+font-size: 36px;
+color: #27ae60;
+margin-bottom: 5px;
+}
+
+/* Sections */
+.section {
+padding: 70px 20px;
+text-align: center;
+}
+
+.section h2 {
+margin-bottom: 15px;
+color: #0a3d62;
+font-size: 36px;
+position: relative;
+display: inline-block;
+}
+
+.section h2:after {
+content: '';
+position: absolute;
+bottom: -10px;
+left: 50%;
+transform: translateX(-50%);
+width: 60px;
+height: 3px;
+background: #27ae60;
+}
+
+.section p {
+font-size: 18px;
+color: #555;
+max-width: 700px;
+margin: 20px auto;
+}
+
+/* Cards */
+.cards {
+display: flex;
+justify-content: center;
+flex-wrap: wrap;
+gap: 30px;
+margin-top: 40px;
+}
+
+.card {
+background: white;
+padding: 35px 25px;
+width: 240px;
+border-radius: 20px;
+box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+transition: all 0.3s ease;
+cursor: pointer;
+text-align: center;
+}
+
+.card i {
+font-size: 50px;
+color: #27ae60;
+margin-bottom: 15px;
+}
+
+.card h3 {
+color: #0a3d62;
+margin-top: 10px;
+}
+
+.card:hover {
+transform: translateY(-10px);
+box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+/* Doctors Section */
+.doctors-grid {
+display: flex;
+justify-content: center;
+flex-wrap: wrap;
+gap: 30px;
+margin-top: 40px;
+}
+
+.doctor-card {
+background: white;
+padding: 25px;
+width: 250px;
+border-radius: 20px;
+text-align: center;
+box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+transition: 0.3s;
+}
+
+.doctor-card:hover {
+transform: translateY(-5px);
+}
+
+.doctor-card i {
+font-size: 70px;
+color: #0a3d62;
+}
+
+.doctor-card h4 {
+margin: 15px 0 5px;
+color: #0a3d62;
+}
+
+.doctor-card p {
+color: #27ae60;
+font-weight: bold;
+}
+
+/* Booking Form */
+.booking {
+background: linear-gradient(135deg, #e8f4f8, #f0f7ff);
+}
+
+.booking-form {
+max-width: 500px;
+margin: 0 auto;
+background: white;
+padding: 40px;
+border-radius: 25px;
+box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.booking input, .booking select {
+width: 100%;
+padding: 12px 15px;
+margin: 10px 0;
+border-radius: 10px;
+border: 2px solid #e0e0e0;
+font-size: 16px;
+transition: 0.3s;
+font-family: inherit;
+}
+
+.booking input:focus, .booking select:focus {
+outline: none;
+border-color: #27ae60;
+}
+
+.booking button {
+width: 100%;
+padding: 14px;
+background: linear-gradient(135deg, #27ae60, #219a52);
+color: white;
+border: none;
+border-radius: 10px;
+cursor: pointer;
+font-size: 18px;
+font-weight: bold;
+margin-top: 15px;
+transition: 0.3s;
+}
+
+.booking button:hover {
+transform: translateY(-2px);
+box-shadow: 0 5px 15px rgba(39,174,96,0.3);
+}
+
+.appointments-list {
+margin-top: 40px;
+text-align: right;
+max-width: 600px;
+margin-left: auto;
+margin-right: auto;
+}
+
+.appointment-item {
+background: white;
+padding: 15px 20px;
+margin: 10px 0;
+border-radius: 10px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+animation: slideIn 0.5s ease;
+}
+
+.appointment-info {
+flex: 1;
+}
+
+.appointment-info strong {
+color: #0a3d62;
+}
+
+.delete-btn {
+background: #e74c3c;
+color: white;
+border: none;
+padding: 8px 15px;
+border-radius: 8px;
+cursor: pointer;
+transition: 0.3s;
+}
+
+.delete-btn:hover {
+background: #c0392b;
+transform: scale(1.05);
+}
+
+/* Contact Section */
+.contact-info {
+display: flex;
+justify-content: center;
+flex-wrap: wrap;
+gap: 30px;
+margin-top: 40px;
+}
+
+.contact-card {
+background: white;
+padding: 25px;
+min-width: 200px;
+border-radius: 20px;
+box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+text-align: center;
+}
+
+.contact-card i {
+font-size: 40px;
+color: #27ae60;
+margin-bottom: 15px;
+}
+
+.contact-card p {
+margin: 5px 0;
+font-size: 16px;
+}
+
+/* Map Section */
+.map-container {
+margin-top: 40px;
+border-radius: 20px;
+overflow: hidden;
+max-width: 800px;
+margin-left: auto;
+margin-right: auto;
+}
+
+/* Social Sidebar */
+.social {
+position: fixed;
+left: 20px;
+top: 50%;
+transform: translateY(-50%);
+z-index: 100;
+}
+
+.social a {
+display: flex;
+align-items: center;
+gap: 10px;
+margin: 10px 0;
+padding: 12px 18px;
+border-radius: 50px;
+color: white;
+text-decoration: none;
+font-size: 14px;
+font-weight: bold;
+transition: 0.3s;
+width: 130px;
+}
+
+.social a:hover {
+transform: translateX(-5px);
+width: 150px;
+}
+
+.whatsapp { background: #25D366; }
+.facebook { background: #1877F2; }
+.instagram { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+.telegram { background: #0088cc; }
+
+/* Scroll to Top Button */
+.scroll-top {
+position: fixed;
+bottom: 30px;
+right: 30px;
+background: #0a3d62;
+color: white;
+width: 50px;
+height: 50px;
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+cursor: pointer;
+opacity: 0;
+visibility: hidden;
+transition: 0.3s;
+box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+z-index: 100;
+}
+
+.scroll-top.show {
+opacity: 1;
+visibility: visible;
+}
+
+.scroll-top:hover {
+background: #27ae60;
+transform: translateY(-3px);
+}
+
+/* Footer */
+footer {
+background: linear-gradient(135deg, #0a3d62, #0e4d7a);
+color: white;
+text-align: center;
+padding: 30px;
+margin-top: 40px;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+from {
+opacity: 0;
+transform: translateY(30px);
+}
+to {
+opacity: 1;
+transform: translateY(0);
+}
+}
+
+@keyframes slideIn {
+from {
+opacity: 0;
+transform: translateX(-50px);
+}
+to {
+opacity: 1;
+transform: translateX(0);
+}
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+nav {
+flex-direction: column;
+gap: 15px;
+padding: 15px 20px;
+}
+
+nav ul {
+flex-wrap: wrap;
+justify-content: center;
+}
+
+nav ul li {
+margin: 5px 10px;
+}
+
+.hero h1 {
+font-size: 36px;
+}
+
+.hero p {
+font-size: 18px;
+}
+
+.social {
+display: none;
+}
+
+.booking-form {
+margin: 0 20px;
+padding: 30px 20px;
+}
+
+.stats {
+gap: 20px;
+}
+
+.stat-item h3 {
+font-size: 28px;
+}
+}
+
+@media (max-width: 480px) {
+.hero h1 {
+font-size: 28px;
+}
+
+.section h2 {
+font-size: 28px;
+}
+
+.card, .doctor-card {
+width: 200px;
+}
+}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav>
+<div class="logo">
+<i class="fas fa-hospital"></i>
+<span>Al Hayah Hospital</span>
+</div>
+<ul>
+<li><a href="#home">الرئيسية</a></li>
+<li><a href="#about">عن المستشفى</a></li>
+<li><a href="#services">الخدمات</a></li>
+<li><a href="#doctors">الأطباء</a></li>
+<li><a href="#booking">حجز موعد</a></li>
+<li><a href="#contact">اتصل بنا</a></li>
+</ul>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero" id="home">
+<h1>🏥 رعاية طبية متكاملة</h1>
+<p>أفضل الأطباء في جميع التخصصات بأحدث التقنيات</p>
+<button onclick="document.getElementById('booking').scrollIntoView({behavior: 'smooth'})">
+<i class="fas fa-calendar-check"></i> احجز موعدك الآن
+</button>
+</section>
+
+<!-- Statistics -->
+<div class="stats">
+<div class="stat-item">
+<i class="fas fa-user-md"></i>
+<h3 id="doctorCount">50+</h3>
+<p>طبيب استشاري</p>
+</div>
+<div class="stat-item">
+<i class="fas fa-smile"></i>
+<h3 id="patientCount">10K+</h3>
+<p>مريض سنوياً</p>
+</div>
+<div class="stat-item">
+<i class="fas fa-calendar-check"></i>
+<h3 id="appointmentCount">0</h3>
+<p>موعد محجوز</p>
+</div>
+</div>
+
+<!-- About Section -->
+<section class="section" id="about">
+<h2>عن مستشفى الحياة</h2>
+<p>تأسست مستشفى الحياة عام 2000 لنقدم خدمات طبية متميزة بأعلى معايير الجودة. نضم نخبة من أفضل الأطباء والاستشاريين في جميع التخصصات، ونستخدم أحدث الأجهزة الطبية والتقنيات المتطورة.</p>
+</section>
+
+<!-- Services Section -->
+<section class="section" id="services">
+<h2>خدماتنا الطبية</h2>
+<div class="cards">
+<div class="card">
+<i class="fas fa-tooth"></i>
+<h3>طب الأسنان</h3>
+<p>زراعة وتجميل وعلاج الأسنان</p>
+</div>
+<div class="card">
+<i class="fas fa-heartbeat"></i>
+<h3>أمراض القلب</h3>
+<p>قسطرة وجراحات القلب المفتوح</p>
+</div>
+<div class="card">
+<i class="fas fa-bone"></i>
+<h3>جراحة العظام</h3>
+<p>تركيب مفاصل ومناظير</p>
+</div>
+<div class="card">
+<i class="fas fa-baby"></i>
+<h3>طب الأطفال</h3>
+<p>رعاية الأطفال وحديثي الولادة</p>
+</div>
+<div class="card">
+<i class="fas fa-brain"></i>
+<h3>المخ والأعصاب</h3>
+<p>جراحات الدماغ والعمود الفقري</p>
+</div>
+<div class="card">
+<i class="fas fa-female"></i>
+<h3>النساء والتوليد</h3>
+<p>متابعة الحمل والولادة الطبيعية</p>
+</div>
+</div>
+</section>
+
+<!-- Doctors Section -->
+<section class="section" id="doctors">
+<h2>أطباؤنا المتميزون</h2>
+<div class="doctors-grid">
+<div class="doctor-card">
+<i class="fas fa-user-md"></i>
+<h4>د. أحمد يوسف</h4>
+<p>استشاري القلب</p>
+<p>⭐⭐⭐⭐⭐</p>
+</div>
+<div class="doctor-card">
+<i class="fas fa-user-md"></i>
+<h4>د. سارة محمود</h4>
+<p>استشارية الأطفال</p>
+<p>⭐⭐⭐⭐⭐</p>
+</div>
+<div class="doctor-card">
+<i class="fas fa-user-md"></i>
+<h4>د. محمد علي</h4>
+<p>استشاري العظام</p>
+<p>⭐⭐⭐⭐⭐</p>
+</div>
+<div class="doctor-card">
+<i class="fas fa-user-md"></i>
+<h4>د. نورا حسن</h4>
+<p>استشارية الأسنان</p>
+<p>⭐⭐⭐⭐⭐</p>
+</div>
+</div>
+</section>
+
+<!-- Booking Section -->
+<section class="section booking" id="booking">
+<h2>حجز موعد</h2>
+<div class="booking-form">
+<input type="text" id="name" placeholder="الاسم الكامل" required>
+<input type="text" id="address" placeholder="العنوان" required>
+<input type="tel" id="phone" placeholder="رقم الهاتف" required>
+<select id="specialty" required>
+<option value="">اختر التخصص</option>
+<option>أسنان</option>
+<option>قلب</option>
+<option>عظام</option>
+<option>أطفال</option>
+<option>مخ وأعصاب</option>
+<option>نساء وتوليد</option>
+</select>
+<input type="date" id="date" required>
+<select id="time" required>
+<option value="">اختر الوقت</option>
+<option>09:00 صباحاً</option>
+<option>10:00 صباحاً</option>
+<option>11:00 صباحاً</option>
+<option>12:00 مساءً</option>
+<option>02:00 مساءً</option>
+<option>04:00 مساءً</option>
+</select>
+<button onclick="bookAppointment()">
+<i class="fas fa-check-circle"></i> تأكيد الحجز
+</button>
+</div>
+
+<div class="appointments-list" id="appointmentsList">
+<h3 style="text-align: center; color: #0a3d62;">المواعيد المحجوزة</h3>
+<div id="list"></div>
+</div>
+</section>
+
+<!-- Contact Section -->
+<section class="section contact" id="contact">
+<h2>اتصل بنا</h2>
+<div class="contact-info">
+<div class="contact-card">
+<i class="fas fa-map-marker-alt"></i>
+<p>القاهرة - مصر</p>
+<p>شارع النيل، مدينة مصر</p>
+</div>
+<div class="contact-card">
+<i class="fas fa-phone-alt"></i>
+<p>📞 01000000000</p>
+<p>📞 0223456789</p>
+</div>
+<div class="contact-card">
+<i class="fas fa-envelope"></i>
+<p>info@alhayah.com</p>
+<p>hospital@alhayah.com</p>
+</div>
+<div class="contact-card">
+<i class="fas fa-clock"></i>
+<p>🕒 24 ساعة</p>
+<p>طوال أيام الأسبوع</p>
+</div>
+</div>
+
+<div class="map-container">
+<iframe
+src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1x3453.445!2x31.235!3x30.044!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1458411f6f8f8f8f%3A0x8f8f8f8f8f8f8f8f!2z2YXYs9mE2Ykg2KfZhNiz2YrYqQ!5e0!3m2!1sar!2seg!4v1700000000000!5m2!1sar!2seg"
+width="100%"
+height="300"
+style="border:0; border-radius: 20px;"
+allowfullscreen=""
+loading="lazy">
+</iframe>
+</div>
+</section>
+
+<!-- Social Sidebar -->
+<div class="social">
+<a class="whatsapp" href="https://wa.me/201000000000" target="_blank">
+<i class="fab fa-whatsapp"></i> واتساب
+</a>
+<a class="facebook" href="#" target="_blank">
+<i class="fab fa-facebook"></i> فيسبوك
+</a>
+<a class="instagram" href="#" target="_blank">
+<i class="fab fa-instagram"></i> انستجرام
+</a>
+<a class="telegram" href="#" target="_blank">
+<i class="fab fa-telegram"></i> تليجرام
+</a>
+</div>
+
+<!-- Scroll to Top Button -->
+<div class="scroll-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+<i class="fas fa-arrow-up"></i>
+</div>
+
+<!-- Footer -->
+<footer>
+<p>© 2026 Al Hayah Hospital - جميع الحقوق محفوظة</p>
+<p style="margin-top: 10px; font-size: 14px;">
+<i class="fas fa-heart" style="color: #ff6b6b;"></i> رعاية صحية بمعايير عالمية
+</p>
+</footer>
+
+<script>
+// Load appointments from localStorage
+let appointments = [];
+
+function loadAppointments() {
+const saved = localStorage.getItem('appointments');
+if(saved) {
+appointments = JSON.parse(saved);
+displayAppointments();
+updateAppointmentCount();
+}
+}
+
+function saveAppointments() {
+localStorage.setItem('appointments', JSON.stringify(appointments));
+updateAppointmentCount();
+}
+
+function updateAppointmentCount() {
+const countSpan = document.getElementById('appointmentCount');
+if(countSpan) {
+countSpan.textContent = appointments.length;
+}
+}
+
+function displayAppointments() {
+const listDiv = document.getElementById('list');
+if(!listDiv) return;
+
+if(appointments.length === 0) {
+listDiv.innerHTML = '<div style="text-align: center; padding: 20px; color: #999;">لا توجد مواعيد محجوزة حالياً</div>';
+return;
+}
+
+listDiv.innerHTML = '';
+appointments.forEach((app, index) => {
+const div = document.createElement('div');
+div.className = 'appointment-item';
+div.innerHTML = `
+<div class="appointment-info">
+<strong>👤 ${app.name}</strong><br>
+📍 ${app.address}<br>
+📞 ${app.phone}<br>
+🏥 ${app.specialty}<br>
+📅 ${app.date} - 🕒 ${app.time}
+</div>
+<button class="delete-btn" onclick="deleteAppointment(${index})">
+<i class="fas fa-trash"></i> إلغاء
+</button>
+`;
+listDiv.appendChild(div);
+});
+}
+
+function bookAppointment() {
+const name = document.getElementById("name").value.trim();
+const address = document.getElementById("address").value.trim();
+const phone = document.getElementById("phone").value.trim();
+const specialty = document.getElementById("specialty").value;
+const date = document.getElementById("date").value;
+const time = document.getElementById("time").value;
+
+if(!name || !address || !phone || !specialty || !date || !time) {
+alert("❌ الرجاء ملء جميع البيانات");
+return;
+}
+
+// Validate phone number (Egyptian format)
+const phoneRegex = /^01[0-2]{1}[0-9]{8}$/;
+if(!phoneRegex.test(phone)) {
+alert("❌ الرجاء إدخال رقم هاتف مصري صحيح (مثال: 01012345678)");
+return;
+}
+
+// Check if date is in future
+const selectedDate = new Date(date);
+const today = new Date();
+today.setHours(0, 0, 0, 0);
+if(selectedDate < today) {
+alert("❌ لا يمكن حجز موعد في تاريخ سابق");
+return;
+}
+
+const appointment = {
+name: name,
+address: address,
+phone: phone,
+specialty: specialty,
+date: date,
+time: time,
+createdAt: new Date().toISOString()
+};
+
+appointments.push(appointment);
+saveAppointments();
+displayAppointments();
+
+// Clear form
+document.getElementById("name").value = "";
+document.getElementById("address").value = "";
+document.getElementById("phone").value = "";
+document.getElementById("specialty").value = "";
+document.getElementById("date").value = "";
+document.getElementById("time").value = "";
+
+// Success message
+alert(`✅ تم حجز موعدك بنجاح\n\nالاسم: ${name}\nالتخصص: ${specialty}\nالتاريخ: ${date}\nالوقت: ${time}`);
+
+// Play success sound (optional - using simple beep or just alert)
+}
+
+function deleteAppointment(index) {
+if(confirm("هل أنت متأكد من إلغاء هذا الموعد؟")) {
+appointments.splice(index, 1);
+saveAppointments();
+displayAppointments();
+alert("✅ تم إلغاء الموعد بنجاح");
+}
+}
+
+// Scroll to top button visibility
+window.addEventListener('scroll', function() {
+const scrollBtn = document.querySelector('.scroll-top');
+if(scrollBtn) {
+if(window.scrollY > 300) {
+scrollBtn.classList.add('show');
+} else {
+scrollBtn.classList.remove('show');
+}
+}
+});
+
+// Smooth scroll for navigation links
+document.querySelectorAll('nav a, .hero button').forEach(anchor => {
+anchor.addEventListener('click', function(e) {
+const href = this.getAttribute('href');
+if(href && href.startsWith('#')) {
+e.preventDefault();
+const target = document.querySelector(href);
+if(target) {
+target.scrollIntoView({ behavior: 'smooth' });
+}
+}
+});
+});
+
+// Initialize
+loadAppointments();
+
+// Add animation on scroll
+const observerOptions = {
+threshold: 0.1,
+rootMargin: '0px 0px -50px 0px'
+};
+
+const observer = new IntersectionObserver((entries) => {
+entries.forEach(entry => {
+if(entry.isIntersecting) {
+entry.target.style.opacity = '1';
+entry.target.style.transform = 'translateY(0)';
+}
+});
+}, observerOptions);
+
+document.querySelectorAll('.card, .doctor-card, .contact-card, .stat-item').forEach(el => {
+el.style.opacity = '0';
+el.style.transform = 'translateY(30px)';
+el.style.transition = 'all 0.6s ease';
+observer.observe(el);
+});
+</script>
+</body>
+</html>
